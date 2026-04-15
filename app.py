@@ -1,3 +1,29 @@
+import os
+
 from flask import Flask
+from data_manager import DataManager
+from models import db, Movie
+
+BASEDIR = os.path.abspath(os.path.dirname(__file__))
+DATABASE = f"sqlite:///{os.path.join(BASEDIR, 'data/movies.db')}"
+
 
 app = Flask(__name__)
+app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+db.init_app(app)
+
+data_manager = DataManager()
+
+
+@app.route('/')
+def home():
+    return "Welcome to MovieWebApp!"
+
+
+if __name__ == "__main__":
+    with app.app_context():
+        db.create_all()
+
+    app.run()
