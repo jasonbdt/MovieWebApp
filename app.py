@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask
+from flask import Flask, abort, request, redirect, url_for
 from data_manager import DataManager
 from models import db, Movie
 
@@ -19,12 +19,15 @@ data_manager = DataManager()
 
 @app.route('/')
 def home():
-    return "Welcome to MovieWebApp!"
+    return 'Welcome to MovieWebApp!'
 
-@app.route('/users')
-def list_users():
-    users = data_manager.get_users()
-    return str(users)
+@app.route('/users', methods=['POST'])
+def create_user():
+    username = request.form['username']
+    if data_manager.create_user(username):
+        return redirect(url_for('home'))
+
+    abort(400)
 
 
 if __name__ == "__main__":
