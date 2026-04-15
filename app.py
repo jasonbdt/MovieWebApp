@@ -21,6 +21,11 @@ data_manager = DataManager()
 def home():
     return "Welcome to MovieWebApp!"
 
+@app.route('/users')
+def list_users():
+    users = data_manager.get_users()
+    return str(users)
+
 
 if __name__ == "__main__":
     with app.app_context():

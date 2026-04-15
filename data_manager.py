@@ -19,10 +19,8 @@ class DataManager:
             print("An unexpected error occurred during user creation.")
 
     def get_users(self: Self) -> Optional[User]:
-        statement = db.session.get(User)
-
         try:
-            return db.session.execute(statement).all()
+            return db.session.execute(select(User)).all()
         except SQLAlchemyError:
             print("An unexpected error occurred when trying to get all users.")
 
