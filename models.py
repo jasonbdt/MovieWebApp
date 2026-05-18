@@ -5,6 +5,9 @@ This module initializes the SQLAlchemy database instance and provides the
 ORM models used by the application. A movie is associated with exactly one
 user through a foreign key relationship.
 """
+from typing import Self
+
+from flask import jsonify, Response
 from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
@@ -37,3 +40,12 @@ class Movie(db.Model):
 
     # Link Movie to User
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+
+    def to_dict(self: Self) -> dict[str, str]:
+        return {
+            c.name: str(getattr(self, c.name))
+            for c in self.__table__.columns
+        }
+
+    def to_json(self: Self) -> Response:
+        return jsonify(self.to_dict())
