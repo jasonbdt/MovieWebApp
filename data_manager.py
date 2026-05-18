@@ -34,7 +34,7 @@ class DataManager:
         except SQLAlchemyError:
             print("An unexpected error occurred when trying to get movies")
 
-    def add_movie(self: Self, movie: Movie):
+    def add_movie(self: Self, movie: Movie) -> Optional[Movie]:
         try:
             db.session.add(movie)
             db.session.commit()
@@ -43,21 +43,32 @@ class DataManager:
             return movie
         except SQLAlchemyError:
             print("An unexpected error occurred when adding a new movie")
+            return None
 
-    def update_movie(self: Self, movie_id: int, new_title: str):
-        statement = select(Movie).where(
-            Movie.id == movie_id
-        )
+    def update_movie(self: Self, movie_id: int, new_title: str) -> Optional[Movie]:
+        try:
+            statement = select(Movie).where(
+                Movie.id == movie_id
+            )
 
-        movie = db.session.scalars(statement).one()
-        movie.name = new_title
+            movie = db.session.scalars(statement).one()
+            movie.name = new_title
 
-        db.session.commit()
-        db.session.refresh(movie)
+            db.session.commit()
+            db.session.refresh(movie)
 
-        return movie
+            return movie
+        except SQLAlchemyError:
+            print("An unexpected error occurred during movie update.")
+            return None
 
-    def delete_movie(self: Self, movie_id: int) -> None:
-        movie = db.session.get(Movie, movie_id)
-        db.session.delete(movie)
-        db.session.flush()
+    def delete_movie(self: Self, movie_id: int) -> bool:
+        try:
+            movie = db.session.get(Movie, movie_id)
+
+            db.session.delete(movie)
+            db.session.commit()
+            return True
+        except SQLAlchemyError:
+            print("An unexpected error occurred during movie deletion.")
+            return False
