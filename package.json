@@ -17,6 +17,6 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
-    "sass": "^1.102.0"
+    "@tailwindcss/cli": "^4.3.3"
   }
 }
