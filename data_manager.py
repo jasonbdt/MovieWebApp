@@ -15,12 +15,21 @@ class DataManager:
             db.session.refresh(new_user)
 
             return new_user
-        except SQLAlchemyError:
+        except SQLAlchemyError as e:
             print("An unexpected error occurred during user creation.")
+            print("Error: ", e)
+
+    def get_user(self: Self, user_id: int) -> Optional[User]:
+        try:
+            return db.session.scalars(
+                select(User).where(User.id == user_id)
+            ).one()
+        except SQLAlchemyError:
+            print("An unexpected error occurred when trying to get a user.")
 
     def get_users(self: Self) -> Optional[User]:
         try:
-            return db.session.execute(select(User)).all()
+            return db.session.scalars(select(User)).all()
         except SQLAlchemyError:
             print("An unexpected error occurred when trying to get all users.")
 
@@ -30,7 +39,7 @@ class DataManager:
         )
 
         try:
-            return db.session.execute(statement).all()
+            return db.session.scalars(statement).all()
         except SQLAlchemyError:
             print("An unexpected error occurred when trying to get movies")
 

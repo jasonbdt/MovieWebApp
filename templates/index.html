@@ -1,1 +1,37 @@
-
+{% extends "base.html" %}
+{% block content %}
+  <section class="main_section">
+    <header>
+      <h1 class="site_main__heading">Users</h1>
+    </header>
+    <main>
+      <ul class="site_main__user_list">
+        {% if users %}
+          {% for user in users %}
+          <li class="user-entry">
+            <a href="{{ url_for('list_user_movies', user_id=user.id) }}" class="btn">
+              {{ user.name }}
+            </a>
+          </li>
+          {% endfor %}
+        {% else %}
+          <p>No users created! Create one below.</p>
+        {% endif %}
+      </ul>
+    </main>
+    <footer>
+      <section class="w-full xl:w-1/4">
+        <h4 class="section_footer__h4">Add user</h4>
+        <form action="{{ url_for('create_user', _external=True) }}" method="POST">
+          <div class="section_footer__form-group">
+            <label for="username">Username</label>
+            <input name="username" id="username" type="text" />
+          </div>
+          <div class="section_footer__form-group at_end">
+            <button class="button-primary" type="submit">Save User</button>
+          </div>
+        </form>
+      </section>
+    </footer>
+  </section>
+{% endblock %}

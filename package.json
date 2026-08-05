@@ -1,0 +1,22 @@
+{
+  "name": "movie-web-app",
+  "version": "1.0.0",
+  "description": "My Movie Database - Web Application",
+  "homepage": "https://github.com/jasonbdt/MovieWebApp#readme",
+  "bugs": {
+    "url": "https://github.com/jasonbdt/MovieWebApp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jasonbdt/MovieWebApp.git"
+  },
+  "license": "ISC",
+  "author": "Jason Bladt <ja.bladt@gmail.com>",
+  "scripts": {},
+  "dependencies": {
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "sass": "^1.102.0"
+  }
+}

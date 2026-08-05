@@ -1,1 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="main_section">
+    <header>
+        <a href="{{ url_for('home', _external=True) }}">&laquo; Back to users</a>
+      <h1 class="site_main__heading">{{ user.name }}'s Movies</h1>
+    </header>
+    <main>
+        <section class="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mb-8">
+            {% for movie in movies %}
+            <article class="rounded-t-lg overflow-hidden movie-article">
+                <img class="w-full h-64 object-fit" src="{{ movie.poster_url }}" alt="" />
+                <main>
+                    <div class="movie-info rounded-b-lg">
+                        <span class="text-xs font-semibold">{{ movie.year }}</span>
+                        <h2 class="text-base font-semibold">{{ movie.name }}</h2>
+                        <h4 class="text-xs">by {{ movie.director }}</h4>
+                    </div>
+                </main>
+                <footer class="flex justify-between rounded-b-lg">
+                    <button type="button" data-modal-open="edit-movie-modal"
+                            data-movie-title="{{ movie.name }}"
+                            data-edit-url="{{ url_for('update_movie', user_id=user.id, movie_id=movie.id, _external=True) }}"
+                            class="cursor-pointer rounded-full text-xs bg-transparent px-6 py-1.5 transition-all hover:bg-gray-500/20 font-semibold">
+                        Edit
+                    </button>
 
+                    <button type="button" data-modal-open="delete-movie-modal"
+                            data-movie-title="{{ movie.name }}"
+                            data-delete-url="{{ url_for('delete_movie', user_id=user.id, movie_id=movie.id, _external=True) }}"
+                            class="cursor-pointer rounded-full text-xs bg-transparent px-6 py-1.5 transition-all hover:bg-gray-500/20 font-semibold">
+                        Delete
+                    </button>
+                </footer>
+            </article>
+            {% else %}
+            <p>No movies added yet!</p>
+            {% endfor %}
+        </section>
+    </main>
+    <footer>
+        <section class="w-full lg:w-1/3 xl:w-1/4">
+        <h4 class="section_footer__h4">Add movie</h4>
+        <form action="{{ url_for('add_movie', user_id=user.id, _external=True) }}" method="POST">
+          <div class="section_footer__form-group">
+            <label for="title">Movie title</label>
+            <input name="title" id="title" type="text" />
+          </div>
+          <div class="section_footer__form-group at_end">
+            <button class="button-primary" type="submit">Save Movie</button>
+          </div>
+        </form>
+      </section>
+    </footer>
+  </section>
+
+<dialog id="edit-movie-modal" class="modal">
+    <header>
+        <h2 class="modal__title">Edit Movie</h2>
+    </header>
+    <form id="edit-movie-form" method="POST">
+        <main class="modal__body">
+            <div class="section_footer__form-group">
+                <label for="title">Movie Title</label>
+                <input name="title" id="movie_title" type="text" />
+            </div>
+        </main>
+        <footer class="modal__actions">
+            <button type="button" id="edit-modal-cancel" class="cancel">
+                Cancel
+            </button>
+
+            <button type="submit" class="save">
+                Save
+            </button>
+        </footer>
+    </form>
+</dialog>
+
+<dialog id="delete-movie-modal" class="modal">
+    <header>
+        <h2 class="modal__title">Confirm Movie Delete</h2>
+    </header>
+    <main class="modal__body">
+        <p>
+            You are about to delete "<strong id="movie-title"></strong>".
+            Do you want to continue?
+        </p>
+        <p>
+            Once deleted, it cannot be recovered.
+        </p>
+    </main>
+    <footer class="modal__actions">
+        <button type="button" id="delete-modal-cancel" class="cancel">
+            Cancel
+        </button>
+
+        <form id="delete-movie-form" method="POST">
+            <button type="submit" class="delete">
+                Delete Anyways
+            </button>
+        </form>
+    </footer>
+</dialog>
+{% endblock %}

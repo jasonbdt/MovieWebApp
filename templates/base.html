@@ -8,15 +8,82 @@
     <meta name="description" content="MovieWebApp helps you discover movies, browse popular titles, explore detailed film information, and find the perfect movie to watch next." />
     <meta name="robots" content="index,follow" />
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', _external=True) }}" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" />
 </head>
 <body>
-    <header>
-        <h1>MovieWebApp<br/><small>Your Movie Library</small></h1>
+    <header class="site_header">
+        <div>
+            <a href="{{ url_for('home', _external=True) }}">
+                <img class="site_header__logo" src="{{ url_for('static', filename='img/logo.svg', _external=True) }}" alt="" />
+            </a>
+        </div>
     </header>
-    <main class="container">
+    <main class="site_main">
         {% block content %}{% endblock %}
     </main>
-    <footer></footer>
+    <footer class="site_footer">
+        <span class="block text-center">
+            &copy; {{ now.year }} by Jason Bladt - All rights reserved.
+        </span>
+    </footer>
+    <script>
+        const deleteModal = document.getElementById("delete-movie-modal");
+        const editModal = document.getElementById("edit-movie-modal");
+
+        const deleteForm = document.getElementById("delete-movie-form");
+        const editForm = document.getElementById("edit-movie-form");
+        const deleteMovieTitle = document.getElementById("movie-title");
+        const editMovieTitle = document.getElementById("movie_title");
+        const cancelDeleteButton = document.getElementById("delete-modal-cancel");
+        const cancelEditButton = document.getElementById("edit-modal-cancel");
+
+        document.querySelectorAll('[data-modal-open="delete-movie-modal"]').forEach((button) => {
+            button.addEventListener("click", () => {
+                const movieTitle = button.dataset.movieTitle;
+                const deleteUrl = button.dataset.deleteUrl;
+
+                deleteMovieTitle.textContent = movieTitle;
+                deleteForm.action = deleteUrl;
+                deleteModal.showModal();
+            });
+        });
+
+        document.querySelectorAll('[data-modal-open="edit-movie-modal"]').forEach((button) => {
+            button.addEventListener("click", () => {
+                const editUrl = button.dataset.editUrl;
+
+                editForm.action = editUrl;
+                editMovieTitle.setAttribute('value', button.dataset.movieTitle);
+                editModal.showModal();
+            });
+        });
+
+        cancelDeleteButton.addEventListener("click", () => {
+            deleteModal.close();
+        });
+
+        cancelEditButton.addEventListener("click", () => {
+            editModal.close();
+        });
+
+        // Schließen beim Klick auf den abgedunkelten Hintergrund
+        document.querySelectorAll("dialog").forEach((dialog) => {
+            dialog.addEventListener("click", (event) => {
+                const bounds = dialog.getBoundingClientRect();
+
+                const clickedInside =
+                    event.clientX >= bounds.left &&
+                    event.clientX <= bounds.right &&
+                    event.clientY >= bounds.top &&
+                    event.clientY <= bounds.bottom;
+
+                if (!clickedInside) {
+                    dialog.close();
+                }
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
 </html>

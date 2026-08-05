@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --header-background: #F2F5F7;
+  --header-border: #DDE5EA;
+  --main-background: #E7ECEF;
+  --surface-background: #FFFFFF;
+
+  --input-border: #8797A2;
+  --input-border-hover: #6F818D;
+  --input-border-focus: #2786A9;
+
+  --cta-background: #1F6E8A;
+  --cta-background-hover: #185B72;
+  --cta-text: #FFFFFF;
+
+  --headline-color: #17232D;
+  --body-text-color: #56636D;
+
+  --font-headline: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --link-color: #176B8A;
+  --link-hover-color: #0F526C;
+  --link-visited-color: #62518A;
+}
+
+body {
+  @apply bg-[var(--main-background)] text-[var(--body-text-color)];
+  font-family: var(--font-body);
+}
+
+input,
+select,
+textarea {
+  @apply bg-white border-1 border-[var(--input-border)] outline-none
+          text-[var(--headline-color)] rounded-full;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  @apply border-[var(--input-border-hover)]
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  @apply border-[var(--input-border-focus)] outline-3 outline-solid;
+  outline-color: rgb(39 134 169 / 18%);
+}
+
+a {
+  @apply text-[var(--link-color)];
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  @apply text-[var(--link-hover-color)];
+  text-decoration-thickness: 2px;
+}
+
+a:visited {
+  @apply text-[var(--link-visited-color)];
+}
+
+a:focus-visible {
+  @apply outline-3 outline-solid outline-offset-3 rounded-xs;
+  outline-color: rgb(39 134 169 / 30%);
+}
+
+.site_header {
+  @apply bg-[var(--header-background)] flex h-20 items-center
+          border-[var(--header-border)] border-1 shadow-md;
+
+  div {
+    @apply flex container mx-auto;
+  }
+}
+
+.site_header__logo {
+  @apply h-20;
+}
+
+.main_section {
+  @apply container mx-auto px-3.5 py-7;
+}
+
+.main_section h1,
+.main_section h2,
+.main_section h3,
+.main_section h4 {
+  @apply text-[var(--headline-color)]
+}
+
+.main_section h1 {
+  @apply text-4xl font-bold;
+}
+
+.main_section p,
+.main_section label {
+  @apply text-[var(--body-text-color)]
+}
+
+.site_main__heading {
+  @apply text-3xl mt-8 mb-6 font-semibold
+}
+
+.site_main__user_list {
+  @apply list-disc mb-8
+}
+
+.site_main__user_list li {
+  @apply ml-5
+}
+
+.site_footer {
+  @apply bg-[var(--cta-background)] py-4 text-white text-sm select-none;
+}
+
+.section_footer__h4 {
+  @apply text-xl mb-2 font-semibold
+}
+
+.section_footer__form-group {
+  @apply inline-flex flex-col mb-2 w-full;
+}
+
+.section_footer__form-group.at_end {
+  @apply items-end;
+}
+
+.section_footer__form-group label {
+  @apply mb-1 ml-4 select-none font-medium;
+}
+
+.section_footer__form-group input {
+  @apply px-4 py-1;
+}
+
+.button-primary {
+  @apply bg-[var(--cta-background)] border-[var(--cta-background)]
+          border-1 cursor-pointer font-semibold text-white rounded-full
+          px-10 py-1.5 uppercase text-sm;
+}
+
+.button-primary:hover {
+  @apply bg-[var(--cta-background-hover)] border-[var(--cta-background-hover)];
+}
+
+.button-primary:focus-visible {
+  @apply outline-3 outline-offset-2 outline-solid;
+  outline-color: rgb(39 134 169 / 30%);
+}
+
+.movie-article main,
+.movie-article footer {
+  @apply bg-sky-500/20 px-4 py-2
+}
+
+.movie-article h2,
+.movie-article h4 {
+  @apply overflow-hidden text-nowrap text-ellipsis;
+}
+
+.modal {
+  @apply m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-white p-6
+         text-slate-900 shadow-2xl backdrop:bg-slate-950/60
+         backdrop:backdrop-blur-md transition-all transition-discrete
+         duration-300 ease-out opacity-0 scale-95 open:opacity-100
+         open:scale-100 starting:open:opacity-0 starting:open:scale-95;
+}
+
+.modal__title {
+  @apply text-xl font-semibold;
+}
+
+.modal__body {
+  @apply mt-4 text-sm leading-6 text-slate-600 space-y-2.5;
+}
+
+.modal__actions {
+  @apply mt-6 flex justify-end gap-4;
+}
+
+.modal__actions button {
+  @apply cursor-pointer rounded-full px-6 py-2 text-sm font-medium transition-all uppercase;
+}
+
+.modal__actions .cancel {
+  @apply text-slate-700 hover:bg-slate-300;
+}
+
+.modal__actions .save {
+  @apply bg-[var(--cta-background)] hover:bg-[var(--cta-background-hover)] text-white;
+}
+
+.modal__actions .delete {
+  @apply bg-red-600 text-white hover:bg-red-700;
+}
